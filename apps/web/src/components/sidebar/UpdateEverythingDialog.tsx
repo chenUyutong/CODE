@@ -154,7 +154,7 @@ function UpdateEverythingDialogContent({
           <AlertDialogDescription>
             {version !== null ? (
               <>
-                T3 Code <span className="font-mono text-xs">{version}</span>
+                CODE <span className="font-mono text-xs">{version}</span>
               </>
             ) : null}
             {version !== null && providerCount > 0 ? " · " : null}
@@ -191,7 +191,7 @@ function UpdateEverythingDialogContent({
                   <span role="columnheader">
                     <T>Machine</T>
                   </span>
-                  <span role="columnheader">T3 Code</span>
+                  <span role="columnheader">CODE</span>
                   <span role="columnheader">
                     <T>Providers</T>
                   </span>

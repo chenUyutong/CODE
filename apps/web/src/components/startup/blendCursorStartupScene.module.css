@@ -1,0 +1,65 @@
+.scene {
+  --artwork-y: 42%;
+  --lens-home-x: 60.5%;
+  --lens-diameter: clamp(4rem, 17cqmin, 10.5rem);
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  container-type: size;
+  overflow: hidden;
+  pointer-events: none;
+  color: #151715;
+  background: radial-gradient(ellipse at 14% 16%, #f8f6ee, transparent 65%), #efede6;
+}
+
+.registrations {
+  --guide: #15171545;
+  position: absolute;
+  inset: clamp(0.9rem, 3.8vmin, 3.75rem);
+  background:
+    linear-gradient(var(--guide), var(--guide)) 0 0 / 1px 0.8rem,
+    linear-gradient(var(--guide), var(--guide)) 0 0 / 0.8rem 1px,
+    linear-gradient(var(--guide), var(--guide)) 100% 0 / 1px 0.8rem,
+    linear-gradient(var(--guide), var(--guide)) 100% 0 / 0.8rem 1px,
+    linear-gradient(var(--guide), var(--guide)) 0 100% / 1px 0.8rem,
+    linear-gradient(var(--guide), var(--guide)) 0 100% / 0.8rem 1px,
+    linear-gradient(var(--guide), var(--guide)) 100% 100% / 1px 0.8rem,
+    linear-gradient(var(--guide), var(--guide)) 100% 100% / 0.8rem 1px;
+  background-repeat: no-repeat;
+}
+
+.wordmark {
+  position: absolute;
+  inset-inline: 0;
+  top: var(--artwork-y);
+  translate: -0.035em -50%;
+  font-size: clamp(2rem, min(28cqw, 40cqh), 22rem);
+  line-height: 0.85;
+  font-weight: 850;
+  letter-spacing: -0.09em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.lens,
+.lensOutline {
+  position: absolute;
+  top: var(--artwork-y);
+  left: var(--lens-home-x);
+  border-radius: 50%;
+  transform: translate3d(var(--lens-offset-x, 0px), var(--lens-offset-y, 0px), 0)
+    translate(-50%, -50%);
+}
+
+.lens {
+  width: var(--lens-diameter);
+  height: var(--lens-diameter);
+  background: white;
+  mix-blend-mode: difference;
+}
+
+.lensOutline {
+  width: calc(var(--lens-diameter) + 0.6rem);
+  height: calc(var(--lens-diameter) + 0.6rem);
+  border: 1px solid #777970;
+}

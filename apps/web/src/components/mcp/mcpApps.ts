@@ -8,12 +8,13 @@ import museLogo from "./logos/muse.png";
 import openClawLogo from "./logos/openclaw.png";
 import pokeLogo from "./logos/poke.png";
 import { msg } from "gt-react";
+import { PRODUCT_NAME } from "@t3tools/shared/productName";
 
 import { m, type MessageResolver } from "~/i18n/messages";
 
-/** How the Connect step hands T3 Code's MCP URL to an app. Every `link` is https. */
+/** How the Connect step hands CODE's MCP URL to an app. Every `link` is https. */
 export type McpAppHandoff =
-  /** Opens the app's add form with T3 Code filled in. */
+  /** Opens the app's add form with CODE filled in. */
   | { readonly kind: "open"; readonly link: (mcpUrl: string) => string }
   /** Copies the URL, then opens the page it goes on. */
   | { readonly kind: "copy-url"; readonly link: string }
@@ -54,7 +55,8 @@ export const MCP_APPS: readonly McpApp[] = [
     logo: pokeLogo,
     handoff: {
       kind: "open",
-      link: (url) => `https://poke.com/integrations/new?name=T3%20Code&url=${encoded(url)}`,
+      link: (url) =>
+        `https://poke.com/integrations/new?name=${encoded(PRODUCT_NAME)}&url=${encoded(url)}`,
     },
     steps: [msg("Open poke.com/integrations/new."), msg("Paste the URL and add the integration.")],
     docs: "https://poke.com/docs/mcp-servers",
@@ -66,7 +68,7 @@ export const MCP_APPS: readonly McpApp[] = [
     handoff: {
       kind: "open",
       link: (url) =>
-        `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=T3%20Code&connectorUrl=${encoded(url)}`,
+        `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=${encoded(PRODUCT_NAME)}&connectorUrl=${encoded(url)}`,
     },
     steps: [
       msg("In Claude, open Customize, then Connectors."),

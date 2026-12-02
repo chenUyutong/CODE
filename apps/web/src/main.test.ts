@@ -10,6 +10,7 @@ async function bootThenFailLazyChunk(sessionStorage: Map<string, string>) {
   vi.resetModules();
   const reload = vi.fn().mockName("location.reload");
   const page = Object.assign(new EventTarget(), {
+    localStorage: { getItem: () => null },
     sessionStorage: {
       getItem: (key: string) => sessionStorage.get(key) ?? null,
       setItem: (key: string, value: string) => sessionStorage.set(key, value),

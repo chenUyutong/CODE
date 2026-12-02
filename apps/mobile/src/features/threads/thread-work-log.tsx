@@ -70,7 +70,7 @@ import {
 } from "@t3tools/client-runtime/work-log/command-label";
 
 import { AppText as Text } from "../../components/ui/AppText";
-import { T3Wordmark } from "../../components/T3Wordmark";
+import { PRODUCT_NAME } from "@t3tools/shared/productName";
 import { BrowserAppIcon } from "./BrowserAppIcon";
 import { useAppActive, useReduceMotionEnabled } from "../../lib/appState";
 import { cn } from "../../lib/cn";
@@ -148,7 +148,14 @@ function WorkLogIcon(props: {
   const colorClassName = props.highlighted ? "accent-foreground" : props.colorClassName;
   if (props.icon === "t3-code") {
     return (
-      <T3Wordmark height={10} {...(colorClassName ? { colorClassName } : { color: props.color })} />
+      <Text
+        aria-hidden
+        allowFontScaling={false}
+        className={cn("font-t3-bold text-[9px] tracking-tight", colorClassName)}
+        style={colorClassName ? undefined : { color: props.color }}
+      >
+        {PRODUCT_NAME}
+      </Text>
     );
   }
   if (props.icon === "computer") {

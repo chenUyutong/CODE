@@ -31,6 +31,7 @@ import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import { expandHomePath } from "../os-jank.ts";
 import { authLocationFlags, type CliAuthLocationFlags, resolveCliAuthConfig } from "./config.ts";
+import { PRODUCT_NAME } from "@t3tools/shared/productName";
 
 /**
  * Links live in this environment's database and secret store, so these
@@ -235,7 +236,7 @@ const environmentLinkCommand = Command.make("link", {
   ),
 }).pipe(
   Command.withDescription(
-    "Link another T3 Code environment, so agents here can work there. It shows up there under Authorized clients in Settings → Sharing & access, where it can be revoked.",
+    `Link another ${PRODUCT_NAME} environment, so agents here can work there. It shows up there under Authorized clients in Settings → Sharing & access, where it can be revoked.`,
   ),
   Command.withHandler((flags) =>
     Effect.gen(function* () {
@@ -319,7 +320,9 @@ const environmentUnlinkCommand = Command.make("unlink", {
 );
 
 export const environmentCommand = Command.make("environment").pipe(
-  Command.withDescription("Link other T3 Code environments, so agents here can work there."),
+  Command.withDescription(
+    `Link other ${PRODUCT_NAME} environments, so agents here can work there.`,
+  ),
   Command.withSubcommands([
     environmentLinkCommand,
     environmentListCommand,

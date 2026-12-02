@@ -2,6 +2,7 @@
 // opens the dev client paired with the scenario's server.
 import { test as base } from "@e2e-dev/mobile";
 import * as HostProcess from "@t3tools/shared/HostProcess";
+import { PRODUCT_NAME } from "@t3tools/shared/productName";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Path from "effect/Path";
@@ -36,7 +37,7 @@ const devClientPath = Effect.gen(function* () {
     yield* HostProcess.HomeDirectory,
     ".cache/t3code/native-clients/artifacts/ios/development",
     fingerprint,
-    "T3CodeDev.app",
+    `${PRODUCT_NAME}Dev.app`,
   );
 });
 

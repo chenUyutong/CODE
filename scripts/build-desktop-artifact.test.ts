@@ -603,6 +603,27 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     }),
   );
 
+  it.effect("keeps Windows executable names separate from the CODE display name", () =>
+    Effect.gen(function* () {
+      for (const [version, productName, executableName] of [
+        ["1.2.3", "CODE", "Ccodex"],
+        ["1.2.3-nightly.20261110.4449", "CODE (Nightly)", "Ccodex (Nightly)"],
+      ] as const) {
+        const config = yield* createBuildConfig(
+          "win",
+          "nsis",
+          version,
+          false,
+          false,
+          undefined,
+          undefined,
+        );
+        assert.equal(config.productName, productName);
+        assert.nestedPropertyVal(config, "win.executableName", executableName);
+      }
+    }),
+  );
+
   it.effect("packages every platform with Node inspector flags off and run-as-Node left on", () =>
     Effect.gen(function* () {
       const fuses = (platform: "mac" | "linux" | "win", target: string, signed: boolean) =>

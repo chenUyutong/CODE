@@ -1,0 +1,107 @@
+.preview {
+  background: radial-gradient(ellipse at center, #1b2c44, #080f1e 68%);
+}
+
+.preview[data-screen="lanyard"] {
+  background: radial-gradient(ellipse at 50% 55%, #364759, #080d17 73%);
+}
+
+.preview[data-screen="lanyard"]::before {
+  position: absolute;
+  top: -5%;
+  left: 35%;
+  width: 8%;
+  height: 50%;
+  rotate: -31deg;
+  transform-origin: top;
+  border-radius: 0 0 42% 22%;
+  background:
+    repeating-linear-gradient(8deg, transparent 0 2px, #07111c6b 2px 3px),
+    linear-gradient(90deg, #172334, #536276 22%, #222e3f 65%, #b3d58a 83%, #3a485d 96%);
+  box-shadow: 0 0.18rem 0.4rem rgb(0 0 0 / 0.42);
+  content: "";
+}
+
+.badge {
+  position: absolute;
+  z-index: 1;
+  inset: 31% 33% 8%;
+  display: grid;
+  place-content: center;
+  padding-top: 0.55rem;
+  overflow: hidden;
+  rotate: -3deg;
+  border: 1px solid rgb(237 243 247 / 0.65);
+  border-radius: 0.34rem;
+  background: linear-gradient(146deg, #eef5fb, #abbcc9 36%, #d1e1e9 53%, #8194a5 92%);
+  color: #121a24;
+  box-shadow: 0 0.25rem 0.6rem rgb(0 0 0 / 0.45);
+  letter-spacing: -0.055em;
+}
+
+.badge::before {
+  position: absolute;
+  top: 16%;
+  left: 16%;
+  width: 24%;
+  aspect-ratio: 1;
+  border-radius: 20%;
+  background: radial-gradient(ellipse, #d2fb83 15%, transparent 27%), #243147;
+  content: "";
+}
+
+.preview[data-screen="particles"] {
+  container-type: inline-size;
+  background: radial-gradient(ellipse at 50% 52%, #132b42 0%, #0a1628 54%, #050914 100%);
+}
+
+.preview[data-screen="particles"]::before,
+.preview[data-screen="particles"]::after {
+  position: absolute;
+  inset: 8%;
+  content: "";
+  pointer-events: none;
+}
+
+.preview[data-screen="particles"]::before {
+  background: radial-gradient(circle, #8dbfdf96 0 0.6px, transparent 1px) 1px 3px / 9px 9px;
+  mask-image: radial-gradient(ellipse, transparent 38%, #000 67%, transparent 88%);
+  opacity: 0.43;
+}
+
+.preview[data-screen="particles"]::after {
+  background:
+    radial-gradient(circle at 17% 31%, #b7f9cf 0 0.7px, transparent 1.2px),
+    radial-gradient(circle at 73% 19%, #98e3ba 0 0.7px, transparent 1.2px),
+    radial-gradient(circle at 83% 61%, #a4f0c7 0 0.8px, transparent 1.25px),
+    radial-gradient(circle at 33% 78%, #8eddb8 0 0.6px, transparent 1.1px);
+  opacity: 0.75;
+}
+
+.particleWordmark {
+  position: relative;
+  z-index: 1;
+  color: #e5f5ff;
+  font-family: ui-monospace, monospace;
+  font-size: clamp(1rem, 23cqw, 2.85rem);
+  font-weight: 900;
+  letter-spacing: -0.095em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@supports (background-clip: text) {
+  .particleWordmark {
+    --dot-radius: clamp(0.55px, 0.62cqw, 1.08px);
+    --dot-spacing: clamp(1.75px, 1.66cqw, 3px);
+    background: radial-gradient(
+        circle,
+        #e5f5ff 0 var(--dot-radius),
+        transparent calc(var(--dot-radius) + 0.3px)
+      )
+      center / var(--dot-spacing) var(--dot-spacing);
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 0.2rem #93d9ff68);
+  }
+}

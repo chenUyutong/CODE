@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from "@t3tools/shared/productName";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -5,6 +6,7 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
 import type { DesktopUpdateChannel } from "@t3tools/contracts";
+import { DEFAULT_CLIENT_LANGUAGE } from "@t3tools/contracts/settings";
 import * as Electron from "electron";
 import { msg } from "gt-i18n";
 
@@ -84,7 +86,8 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
     yield* electronDialog.showMessageBox({
       type: "info",
       title: m(msg("You're up to date!")),
-      message: m(msg("T3 Code {version} is currently the newest version available."), {
+      message: m(msg("{appName} {version} is currently the newest version available."), {
+        appName: PRODUCT_NAME,
         version: updateState.currentVersion,
       }),
       buttons: [m(msg("OK"))],
@@ -95,9 +98,13 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
       title: m(msg("Update available")),
       message:
         updateState.availableVersion === null
-          ? m(msg("A new version of T3 Code is available."))
-          : m(msg("T3 Code {version} is available."), { version: updateState.availableVersion }),
-      detail: m(msg("You're running T3 Code {version}."), {
+          ? m(msg("A new version of {appName} is available."), { appName: PRODUCT_NAME })
+          : m(msg("{appName} {version} is available."), {
+              appName: PRODUCT_NAME,
+              version: updateState.availableVersion,
+            }),
+      detail: m(msg("You're running {appName} {version}."), {
+        appName: PRODUCT_NAME,
         version: updateState.currentVersion,
       }),
       buttons: [
@@ -114,8 +121,9 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
       title: m(msg("Update downloading")),
       message:
         updateState.availableVersion === null
-          ? m(msg("A new version of T3 Code is already downloading."))
-          : m(msg("T3 Code {version} is already downloading."), {
+          ? m(msg("A new version of {appName} is already downloading."), { appName: PRODUCT_NAME })
+          : m(msg("{appName} {version} is already downloading."), {
+              appName: PRODUCT_NAME,
               version: updateState.availableVersion,
             }),
       buttons: [m(msg("OK"))],
@@ -127,9 +135,12 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
       title: m(msg("Update ready")),
       message:
         version === null
-          ? m(msg("A new version of T3 Code is ready to install."))
-          : m(msg("T3 Code {version} is ready to install."), { version }),
-      detail: m(msg("T3 Code will restart to install it. Any running tasks will be interrupted.")),
+          ? m(msg("A new version of {appName} is ready to install."), { appName: PRODUCT_NAME })
+          : m(msg("{appName} {version} is ready to install."), { appName: PRODUCT_NAME, version }),
+      detail: m(
+        msg("{appName} will restart to install it. Any running tasks will be interrupted."),
+        { appName: PRODUCT_NAME },
+      ),
       buttons: [m(msg("Restart", { $context: "button, restarts the app" })), m(msg("Later"))],
       defaultId: 0,
       cancelId: 1,
@@ -431,20 +442,19 @@ export const make = Effect.gen(function* () {
     yield* electronMenu.setApplicationMenu(template);
   }).pipe(Effect.withSpan("desktop.menu.configure"));
 
-  // Load the saved language before the first build so the menu never starts in English.
-  const applySavedLanguage = Effect.gen(function* () {
-    if (Option.isNone(clientSettings)) return;
-    const saved = yield* clientSettings.value.get.pipe(Effect.orElseSucceed(() => Option.none()));
-    if (Option.isSome(saved)) {
-      yield* applyLanguage(saved.value.language).pipe(
-        Effect.provideService(ElectronApp.ElectronApp, electronApp),
-      );
-    }
+  const applyInitialLanguage = Effect.gen(function* () {
+    const saved = Option.isSome(clientSettings)
+      ? yield* clientSettings.value.get.pipe(Effect.orElseSucceed(() => Option.none()))
+      : Option.none();
+    const language = Option.isSome(saved) ? saved.value.language : DEFAULT_CLIENT_LANGUAGE;
+    yield* applyLanguage(language).pipe(
+      Effect.provideService(ElectronApp.ElectronApp, electronApp),
+    );
   });
 
   let rebuildsOnLocaleChange = false;
   return DesktopApplicationMenu.of({
-    configure: applySavedLanguage.pipe(
+    configure: applyInitialLanguage.pipe(
       Effect.andThen(configure),
       Effect.tap(() =>
         Effect.sync(() => {

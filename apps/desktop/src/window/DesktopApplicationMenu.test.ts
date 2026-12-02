@@ -7,6 +7,7 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 
 import type { DesktopUpdateCheckResult, DesktopUpdateState } from "@t3tools/contracts";
+import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
 import * as Electron from "electron";
 import { vi } from "vite-plus/test";
 
@@ -20,6 +21,7 @@ import * as ElectronMenu from "../electron/ElectronMenu.ts";
 import * as DesktopApplicationMenu from "./DesktopApplicationMenu.ts";
 import * as DesktopConfig from "../app/DesktopConfig.ts";
 import * as DesktopEnvironment from "../app/DesktopEnvironment.ts";
+import * as DesktopClientSettings from "../settings/DesktopClientSettings.ts";
 import * as DesktopUpdates from "../updates/DesktopUpdates.ts";
 import { createInitialDesktopUpdateState } from "../updates/updateMachine.ts";
 import * as DesktopWindow from "./DesktopWindow.ts";
@@ -63,6 +65,7 @@ const layerElectronApp = Layer.succeed(ElectronApp.ElectronApp, {
 interface MenuServices {
   readonly checkResult?: DesktopUpdateCheckResult;
   readonly shownMessageBox?: Deferred.Deferred<Electron.MessageBoxOptions>;
+  readonly hasSavedSettings?: boolean;
 }
 
 const layerElectronDialog = ({ shownMessageBox }: MenuServices) =>
@@ -150,6 +153,13 @@ const configureMenu = (
         Layer.provideMerge(layerDesktopUpdates(services)),
         Layer.provideMerge(layerElectronDialog(services)),
         Layer.provideMerge(layerElectronApp),
+        Layer.provideMerge(
+          DesktopClientSettings.layerTest(
+            services.hasSavedSettings === false
+              ? Option.none()
+              : Option.some({ ...DEFAULT_CLIENT_SETTINGS, language: "en" }),
+          ),
+        ),
         Layer.provideMerge(
           DesktopEnvironment.layer({ ...environmentInput, ...environment }).pipe(
             Layer.provide(Layer.mergeAll(NodeServices.layer, DesktopConfig.layerTest({}))),
@@ -439,6 +449,24 @@ describe("DesktopApplicationMenu", () => {
         collect(yield* Deferred.await(applicationMenuTemplate));
         assert.deepStrictEqual(unlabeled, [], platform);
       }
+    }),
+  );
+
+  it.effect("builds the first menu in Simplified Chinese without saved settings", () =>
+    Effect.gen(function* () {
+      const applicationMenuTemplate =
+        yield* Deferred.make<readonly Electron.MenuItemConstructorOptions[]>();
+      yield* configureMenu(
+        yield* Deferred.make<string>(),
+        applicationMenuTemplate,
+        {},
+        {
+          hasSavedSettings: false,
+        },
+      );
+
+      const template = yield* Deferred.await(applicationMenuTemplate);
+      assert.equal(template.find((item) => item.role === "help")?.label, "帮助");
     }),
   );
 });

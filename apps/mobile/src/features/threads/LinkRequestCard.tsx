@@ -1,3 +1,4 @@
+import { CLOUD_CONNECT_NAME } from "../../lib/mobileBranding";
 import { useAtomValue } from "@effect/atom-react";
 import {
   ANOTHER_ADDRESS,
@@ -506,7 +507,7 @@ function MachineRow(props: {
     : machine.connected
       ? null
       : machine.connectOnly
-        ? "T3 Connect"
+        ? CLOUD_CONNECT_NAME
         : gt("Not connected");
   return (
     <Pressable

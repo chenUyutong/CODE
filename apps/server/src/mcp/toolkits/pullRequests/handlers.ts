@@ -73,6 +73,7 @@ import {
   CHECKS_ALREADY_PASSED_WATCH_NEXT,
   CHILD_PULL_REQUEST_REPORT_NEXT,
 } from "./tools.ts";
+import { PRODUCT_NAME } from "@t3tools/shared/productName";
 
 const ReadCursor = Schema.Union([
   Schema.Struct({ diff: TrimmedNonEmptyString }),
@@ -277,8 +278,7 @@ const isPullRequestNotOpened = Schema.is(GitManager.GitPullRequestNotOpenedError
 
 const PUSH_HOOKS_DECLINED =
   "The person declined to run this repository's push hooks. Nothing was pushed and no PR was opened.";
-const PUSH_HOOKS_UNCONFIRMED =
-  "T3 Code has no approval from the person for this repository's push hooks. Nothing was pushed and no PR was opened. Call again to ask.";
+const PUSH_HOOKS_UNCONFIRMED = `${PRODUCT_NAME} has no approval from the person for this repository's push hooks. Nothing was pushed and no PR was opened. Call again to ask.`;
 const PUSH_HOOKS_KEPT_CHANGING =
   "This repository's push hooks kept changing while approval was asked. Nothing was pushed.";
 const LABELS_NOT_ADDED =

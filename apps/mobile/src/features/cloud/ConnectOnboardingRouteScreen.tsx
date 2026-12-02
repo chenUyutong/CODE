@@ -1,3 +1,4 @@
+import { CLOUD_CONNECT_NAME } from "../../lib/mobileBranding";
 import { useGT } from "gt-react-native";
 import { AppBar } from "../../components/ui/AppBar";
 import { Button } from "../../components/ui/Button";
@@ -66,7 +67,7 @@ function ConfiguredConnectOnboardingRouteScreen() {
   return (
     <View collapsable={false} className="flex-1 bg-sheet">
       <AppBar
-        title={gt("Set up {product}", { product: "T3 Connect" })}
+        title={gt("Set up {product}", { product: CLOUD_CONNECT_NAME })}
         onClose={handleClose}
         refresh={{
           accessibilityLabel: gt("Refresh environments"),
@@ -98,7 +99,9 @@ function ConfiguredConnectOnboardingRouteScreen() {
         ) : (
           <View collapsable={false} className="rounded-[24px] bg-grouped-card p-5">
             <Text className="text-sm leading-normal text-foreground-muted">
-              {gt("Sign in to your T3 account to set up {product}.", { product: "T3 Connect" })}
+              {gt("Sign in to your cloud account to set up {product}.", {
+                product: CLOUD_CONNECT_NAME,
+              })}
             </Text>
           </View>
         )}
@@ -110,7 +113,7 @@ function ConfiguredConnectOnboardingRouteScreen() {
             </View>
             <Text className="px-2 text-sm leading-normal text-foreground-muted">
               {gt(
-                "Helps the T3 Code team fix connection problems. Traces hold timings, error types, an ID for this app session, and the app version, never your threads, prompts, or code. You can change this in Settings > About T3 Code > Diagnostics.",
+                "Helps the upstream maintainers fix connection problems. Traces hold timings, error types, an ID for this app session, and the app version, never your threads, prompts, or code. You can change this in Settings > About > Diagnostics.",
               )}
             </Text>
           </View>

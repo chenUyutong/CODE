@@ -135,6 +135,16 @@ describe("ClientSettings terminal close confirmation", () => {
   });
 });
 
+describe("ClientSettings language", () => {
+  it("defaults missing preferences to Simplified Chinese", () => {
+    expect(decodeClientSettings({}).language).toBe("zh");
+  });
+
+  it.each(["en", "system"])("preserves the saved %s preference", (language) => {
+    expect(decodeClientSettings({ language }).language).toBe(language);
+  });
+});
+
 describe("ServerSettings usage price overrides", () => {
   const prices = { inputCostPerMillionTokens: 2, outputCostPerMillionTokens: 8 };
 

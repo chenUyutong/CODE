@@ -25,23 +25,48 @@ it.each(["prod", ""])("rejects APP_VARIANT=%j before selecting production IDs", 
   );
 });
 
+it.each(["development", "preview", "production"])(
+  "uses the selected launcher and splash icon for %s",
+  async (value) => {
+    const config = await loadConfig(value);
+    const splash = config.plugins?.find(
+      (plugin) => Array.isArray(plugin) && plugin[0] === "expo-splash-screen",
+    );
+    expect(config.icon).toBe("../../assets/ccodex/ios.png");
+    expect(config.ios?.icon).toBe(config.icon);
+    expect(config.android?.icon).toBe(config.icon);
+    expect(config.android?.adaptiveIcon?.foregroundImage).toBe("./assets/ccodex-android-icon.png");
+    expect(splash).toMatchObject([
+      "expo-splash-screen",
+      {
+        image: "../../assets/ccodex/app-icon.png",
+        android: { image: config.android?.adaptiveIcon?.foregroundImage },
+      },
+    ]);
+  },
+);
+
 it.each([
-  [undefined, "com.t3tools.t3code"],
-  ["development", "com.t3tools.t3code.dev"],
-  ["preview", "com.t3tools.t3code.preview"],
-  ["production", "com.t3tools.t3code"],
-])("keeps the iOS and Android identifiers for APP_VARIANT=%j", async (value, identifier) => {
-  const config = await loadConfig(value);
-  expect(config.ios?.bundleIdentifier).toBe(identifier);
-  expect(config.android?.package).toBe(identifier);
-  // Copied thread links open this app only while app.t3.codes lists it.
-  const host = new URL(DEFAULT_HOSTED_APP_URL).host;
-  expect(config.ios?.associatedDomains).toContain(`applinks:${host}`);
-  expect(appleAppSiteAssociation.applinks.details[0]?.appIDs).toContain(
-    `${config.ios?.appleTeamId}.${identifier}`,
-  );
-  expect(config.android?.intentFilters?.[0]?.data).toEqual([
-    { scheme: "https", host, pathPrefix: "/threads/" },
-  ]);
-  expect(assetLinks.map((link) => link.target.package_name)).toContain(identifier);
-});
+  [undefined, "CODE", "com.t3tools.t3code"],
+  ["development", "CODE Dev", "com.t3tools.t3code.dev"],
+  ["preview", "CODE Preview", "com.t3tools.t3code.preview"],
+  ["production", "CODE", "com.t3tools.t3code"],
+])(
+  "uses the display name and native identifiers for APP_VARIANT=%j",
+  async (value, name, identifier) => {
+    const config = await loadConfig(value);
+    expect(config.name).toBe(name);
+    expect(config.ios?.bundleIdentifier).toBe(identifier);
+    expect(config.android?.package).toBe(identifier);
+    // Copied thread links open this app only while app.t3.codes lists it.
+    const host = new URL(DEFAULT_HOSTED_APP_URL).host;
+    expect(config.ios?.associatedDomains).toContain(`applinks:${host}`);
+    expect(appleAppSiteAssociation.applinks.details[0]?.appIDs).toContain(
+      `${config.ios?.appleTeamId}.${identifier}`,
+    );
+    expect(config.android?.intentFilters?.[0]?.data).toEqual([
+      { scheme: "https", host, pathPrefix: "/threads/" },
+    ]);
+    expect(assetLinks.map((link) => link.target.package_name)).toContain(identifier);
+  },
+);

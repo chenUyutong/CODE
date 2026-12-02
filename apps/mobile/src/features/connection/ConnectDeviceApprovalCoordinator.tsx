@@ -1,3 +1,4 @@
+import { CLOUD_CONNECT_NAME } from "../../lib/mobileBranding";
 import { msg } from "gt-react-native";
 import { unseenConnectDevices } from "@t3tools/client-runtime/connect-device-notices";
 import {
@@ -102,14 +103,14 @@ const newDeviceNotices = createApprovalPromptQueue<NewDeviceNotice>((notice, ans
       unseen.length === 1
         ? m(
             msg(
-              "{device} connected through {product}. If this was not you, remove it in Settings → Access in T3 Code on that computer.",
-              { device: firstDevice, product: "T3 Connect" },
+              "{device} connected through {product}. If this was not you, remove it in Settings → Access on that computer.",
+              { device: firstDevice, product: CLOUD_CONNECT_NAME },
             ),
           )
         : m(
             msg(
-              "{count, plural, one {{count} device} other {{count} devices}} connected through {product}. If this was not you, remove them in Settings → Access in T3 Code on that computer.",
-              { count: unseen.length, product: "T3 Connect" },
+              "{count, plural, one {{count} device} other {{count} devices}} connected through {product}. If this was not you, remove them in Settings → Access on that computer.",
+              { count: unseen.length, product: CLOUD_CONNECT_NAME },
             ),
           ),
       [

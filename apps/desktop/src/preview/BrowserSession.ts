@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from "@t3tools/shared/productName";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import type { Certificate, Session, WebContents } from "electron";
 import { app, BrowserWindow, session, systemPreferences } from "electron";
@@ -196,10 +197,12 @@ const mediaRequestMessage = (devices: ReadonlyArray<MediaDevice>, origin: string
 
 const mediaBlockedMessage = (devices: ReadonlyArray<MediaDevice>): string =>
   devices.length === 2
-    ? m(msg("macOS blocked T3 Code from using your camera and microphone"))
+    ? m(msg("macOS blocked {appName} from using your camera and microphone"), {
+        appName: PRODUCT_NAME,
+      })
     : devices[0] === "microphone"
-      ? m(msg("macOS blocked T3 Code from using your microphone"))
-      : m(msg("macOS blocked T3 Code from using your camera"));
+      ? m(msg("macOS blocked {appName} from using your microphone"), { appName: PRODUCT_NAME })
+      : m(msg("macOS blocked {appName} from using your camera"), { appName: PRODUCT_NAME });
 
 /**
  * macOS gates capture devices per app and lists an app under Privacy & Security
@@ -602,8 +605,9 @@ export const make = Effect.gen(function* BrowserSessionMake() {
                           m(msg("Could not trust the certificate for {host}"), { host }),
                           m(
                             msg(
-                              "T3 Code could not save this approval, so the page stays blocked. Check that the disk is not full and its data folder is writable, then try again.",
+                              "{appName} could not save this approval, so the page stays blocked. Check that the disk is not full and its data folder is writable, then try again.",
                             ),
+                            { appName: PRODUCT_NAME },
                           ),
                         ),
                       ),
@@ -826,8 +830,9 @@ export const make = Effect.gen(function* BrowserSessionMake() {
                             message: mediaBlockedMessage(blocked),
                             detail: m(
                               msg(
-                                "Allow T3 Code in System Settings › Privacy & Security, then restart T3 Code.",
+                                "Allow {appName} in System Settings › Privacy & Security, then restart {appName}.",
                               ),
+                              { appName: PRODUCT_NAME },
                             ),
                           },
                           previewHostWindow(requester),

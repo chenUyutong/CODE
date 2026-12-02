@@ -1,3 +1,4 @@
+import { CLOUD_CONNECT_NAME } from "../../lib/mobileBranding";
 import type { AuthClientMetadata, AuthPairingLink } from "@t3tools/contracts";
 import { msg } from "gt-react-native";
 
@@ -41,7 +42,7 @@ export function connectDeviceApprovalPrompts(input: {
           {
             device: describeConnectDevice(device),
             environment: input.environmentLabel,
-            product: "T3 Connect",
+            product: CLOUD_CONNECT_NAME,
             code: verificationCode,
           },
         ),

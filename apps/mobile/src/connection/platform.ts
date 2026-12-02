@@ -1,3 +1,4 @@
+import { CLOUD_CONNECT_NAME } from "../lib/mobileBranding";
 import { ClientCapabilities, PlatformConnectionSource } from "@t3tools/client-runtime/platform";
 import {
   ConnectionBlockedError,
@@ -159,7 +160,9 @@ const layerCapabilities = Layer.effectContext(
             return yield* new ConnectionBlockedError({
               reason: "authentication",
               detail: m(
-                msg("Sign in to {product} to connect this environment.", { product: "T3 Connect" }),
+                msg("Sign in to {product} to connect this environment.", {
+                  product: CLOUD_CONNECT_NAME,
+                }),
               ),
             });
           }
@@ -175,7 +178,9 @@ const layerCapabilities = Layer.effectContext(
           if (token === null) {
             return yield* new ConnectionBlockedError({
               reason: "authentication",
-              detail: m(msg("The {product} session is unavailable.", { product: "T3 Connect" })),
+              detail: m(
+                msg("The {product} session is unavailable.", { product: CLOUD_CONNECT_NAME }),
+              ),
             });
           }
           return token;

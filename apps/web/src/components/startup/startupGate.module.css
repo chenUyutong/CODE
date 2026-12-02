@@ -1,0 +1,57 @@
+.stage {
+  --startup-backdrop: #080d17;
+  --startup-foreground: #f2f7fc;
+  --startup-secondary: #c0cddd;
+  --startup-accent: #cefa86;
+
+  background-color: var(--startup-backdrop);
+  color: var(--startup-foreground);
+}
+
+.hint {
+  color: var(--startup-secondary);
+}
+
+.accent {
+  color: var(--startup-accent);
+}
+
+.lanyardFooter {
+  padding-bottom: max(clamp(0.85rem, 4svh, 2rem), env(safe-area-inset-bottom));
+}
+
+.fullScreenEntry {
+  --startup-prompt-border: #577583;
+  --startup-prompt-background: rgb(16 27 41 / 90%);
+  --startup-prompt-foreground: #e2edf7;
+
+  padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+}
+
+.fullScreenEntry[data-screen="blend-cursor"] {
+  --startup-accent: #151715;
+  --startup-prompt-border: #818279;
+  --startup-prompt-background: rgb(239 237 230 / 94%);
+  --startup-prompt-foreground: #151715;
+}
+
+.entryPrompt {
+  border: 1px solid var(--startup-prompt-border);
+  background-color: var(--startup-prompt-background);
+  color: var(--startup-prompt-foreground);
+}
+
+.fullScreenEntry:hover .entryPrompt,
+.fullScreenEntry:focus-visible .entryPrompt {
+  border-color: var(--startup-accent);
+}
+
+.fullScreenEntry:focus-visible .entryPrompt {
+  box-shadow: inset 0 0 0 1px var(--startup-accent);
+}
+
+@media (min-width: 40rem) {
+  .fullScreenEntry {
+    padding-bottom: max(3.75rem, env(safe-area-inset-bottom));
+  }
+}

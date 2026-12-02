@@ -240,6 +240,7 @@ describe("rejectRequestsUntilServing", () => {
       "text/html",
     );
     const startupHtml = startup.body;
+    expect(startupHtml).toContain("<title>Starting CODE</title>");
     expect(startupHtml).toContain("Upgrading database (2 of 7)");
     expect(startupHtml).not.toContain("<script>");
     expect(startup.headers["cache-control"]).toBe("no-store");

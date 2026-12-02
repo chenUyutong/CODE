@@ -1,0 +1,7 @@
+.backdrop {
+  font-family: "Inter Variable", system-ui, sans-serif;
+  background:
+    radial-gradient(circle, rgb(144 180 200 / 15%) 0.55px, transparent 1px) center / 25px 25px,
+    radial-gradient(ellipse 56% 50% at 50% 42%, #102130, transparent 81%),
+    #060b12;
+}

@@ -1,44 +1,50 @@
-# T3 Connect troubleshooting
+# Cloud Connect troubleshooting
 
-A T3 Connect connection passes through four stages:
+A Cloud Connect connection passes through four stages:
 
-1. **This device** reaches T3 Connect over the internet.
-2. **T3 Connect** verifies your sign-in and host link.
+1. **This device** reaches Cloud Connect over the internet.
+2. **Cloud Connect** verifies your sign-in and host link.
 3. **The host's tunnel** (`cloudflared`) forwards the request to the host.
-4. **T3 Code on the host** answers.
+4. **CODE on the host** answers.
 
 When a connection fails, open **Settings → Environments**, select the environment, and choose **Details**—the first failed stage identifies the cause below. On the host itself, run `t3 connect status` or check **Settings → Sharing & access**.
 
 ## The host's tunnel is offline
 
-T3 Connect could not reach the host's tunnel (host is asleep/offline, T3 Code isn't running, or outbound port 7844 is blocked).
+Cloud Connect could not reach the host's tunnel (host is asleep/offline, CODE isn't running, or outbound port 7844 is blocked).
 
-1. Confirm the host is awake and running T3 Code.
+1. Confirm the host is awake and running CODE.
 2. Run `t3 connect status` on the host.
-3. If the host was offline for 7+ days on an older version, start and update T3 Code on the host to recreate its tunnel.
+3. If the host was offline for 7+ days on an older version, start and update CODE on the host to recreate its tunnel.
 
 ## Port 7844 is blocked on the host
 
 `cloudflared` connects outbound to Cloudflare on **TCP and UDP port 7844** (normal web traffic still works when 7844 is blocked).
 
 - **Tailscale exit node**: Run `tailscale set --exit-node=` on the host or allow outbound 7844 on the exit node.
-- **Work VPN / firewall**: Allow outbound TCP/UDP 7844, or bypass T3 Connect by adding a direct Tailscale route ([Reach one machine several ways](./remote-access.md#reach-one-machine-several-ways)).
+- **Work VPN / firewall**: Allow outbound TCP/UDP 7844, or bypass Cloud Connect by adding a direct Tailscale route ([Reach one machine several ways](./remote-access.md#reach-one-machine-several-ways)).
 
-## The tunnel works, but T3 Code does not answer
+<a id="the-tunnel-works-but-t3-code-does-not-answer"></a>
 
-The tunnel is up, but T3 Code didn't respond on `127.0.0.1` (crashed, starting up, port changed, or `T3CODE_HOST` bound only a non-loopback IP).
+## The tunnel works, but CODE does not answer
 
-Restart T3 Code on the host (`t3 service restart` for a background service) and run `t3 connect status`.
+The tunnel is up, but CODE didn't respond on `127.0.0.1` (crashed, starting up, port changed, or `T3CODE_HOST` bound only a non-loopback IP).
 
-## The T3 Connect address does not resolve or answer
+Restart CODE on the host (`t3 service restart` for a background service) and run `t3 connect status`.
 
-The host's T3 Connect address failed DNS, TLS, connection, or timed out.
+<a id="the-t3-connect-address-does-not-resolve-or-answer"></a>
+
+## The Cloud Connect address does not resolve or answer
+
+The host's Cloud Connect address failed DNS, TLS, connection, or timed out.
 
 1. Confirm the host is online and run `t3 connect status`.
 2. If only the host fails, check DNS/VPN/proxy (stale DNS caches clear in ~30 minutes).
-3. If the address no longer points to this host, re-link it: toggle **T3 Connect** off and on in **Settings → Sharing & access**, or run `t3 connect link` and restart the server.
+3. If the address no longer points to this host, re-link it: toggle **Cloud Connect** off and on in **Settings → Sharing & access**, or run `t3 connect link` and restart the server.
 
-## This device can't reach T3 Connect
+<a id="this-device-cant-reach-t3-connect"></a>
+
+## This device can't reach Cloud Connect
 
 The issue is on the client device's network:
 
@@ -48,32 +54,36 @@ The issue is on the client device's network:
 
 ## Sign-in, account, or link problems
 
-- **Different account**: Sign in to the same T3 Connect account on both sides (on host: `t3 connect logout && t3 connect`).
-- **T3 Connect disabled on host**: Turn on **Settings → Sharing & access → T3 Connect** or run `t3 connect`.
-- **Link not yet applied**: Restart T3 Code on the host (`t3 service restart` or restart desktop app).
-- **Expired session**: Sign out of T3 Connect and sign back in.
+- **Different account**: Sign in to the same Cloud Connect account on both sides (on host: `t3 connect logout && t3 connect`).
+- **Cloud Connect disabled on host**: Turn on **Settings → Sharing & access → Cloud Connect** or run `t3 connect`.
+- **Link not yet applied**: Restart CODE on the host (`t3 service restart` or restart desktop app).
+- **Expired session**: Sign out of Cloud Connect and sign back in.
 - **Waiting for device approval**: Approve the displayed code from an existing device or run `t3 auth connect-device approve <code>` on the host ([Approve new devices](./remote-access.md#approve-new-devices)).
-- **Machine limit reached**: Deregister an unused host or [link a paid T3 Chat account](./remote-access.md#more-machines-with-t3-chat), then restart the host.
+- **Machine limit reached**: Deregister an unused host or [link a paid Chat account](./remote-access.md#more-machines-with-t3-chat), then restart the host.
 
 ## The clock is off
 
-T3 Connect uses short-lived signed proofs. Enable automatic date and time on both the host and client device, then retry.
+Cloud Connect uses short-lived signed proofs. Enable automatic date and time on both the host and client device, then retry.
 
-## The host runs an older T3 Code
+<a id="the-host-runs-an-older-t3-code"></a>
 
-Update T3 Code on the host machine ([Updating T3 Code](./updating.md)).
+## The host runs an older CODE
 
-## T3 Connect returned an error
+Update CODE on the host machine ([Updating CODE](./updating.md)).
+
+<a id="t3-connect-returned-an-error"></a>
+
+## Cloud Connect returned an error
 
 | Error                                            | Fix                                                                                                                           |
 | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| `environment_link_limit_exceeded` / tunnel limit | Deregister an unused host or link a paid T3 Chat account, then restart the host.                                              |
+| `environment_link_limit_exceeded` / tunnel limit | Deregister an unused host or link a paid Chat account, then restart the host.                                                 |
 | `auth_invalid` / `invalid_bearer`                | Run `t3 connect login` (or `t3 connect logout && t3 connect`), then restart the server.                                       |
-| Expired or invalid link proof                    | Sync system clock, update T3 Code, and restart.                                                                               |
+| Expired or invalid link proof                    | Sync system clock, update CODE, and restart.                                                                                  |
 | HTTP 403 (unrecognized)                          | If device approval is on, update the client and approve it; otherwise check proxies/firewalls and save any Cloudflare Ray ID. |
 | HTTP 408, 429, or 5xx                            | Temporary—wait a few minutes for automatic retry.                                                                             |
 
-After fixing a permanent error, restart the host (`t3 service restart` or restart `t3 serve`). If T3 Code stops when SSH disconnects, see [background-service troubleshooting](./background-service.md#troubleshooting).
+After fixing a permanent error, restart the host (`t3 service restart` or restart `t3 serve`). If CODE stops when SSH disconnects, see [background-service troubleshooting](./background-service.md#troubleshooting).
 
 ## Report a problem
 
